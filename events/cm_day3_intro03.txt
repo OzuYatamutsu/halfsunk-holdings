@@ -6,3 +6,4 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > stock goes down, you make money!
 < stock goes up, you lose your job!
 < I'll keep that in mind...(close);CLOSE
+SIGNAL;intro_day03_end
