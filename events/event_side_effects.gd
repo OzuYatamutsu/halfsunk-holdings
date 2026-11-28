@@ -77,14 +77,17 @@ func __cm_jinh_insider_trading() -> void:
 
 
 func __cm_intro_day0302() -> void:
+    GameState.game_window.browser.load_page("res://pages/StartPage.tscn")
     ChatEventParser.load_chatevent_from_file(
         "res://events/cm_day3_intro02.txt"
     ).fire()
+
 
 func __cm_intro_day0303() -> void:
     ChatEventParser.load_chatevent_from_file(
         "res://events/cm_day3_intro03.txt"
     ).fire()
+
 
 func __cm_intro_day03_end() -> void:
     GameState.current_day.start_next_phase()
