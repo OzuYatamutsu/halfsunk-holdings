@@ -7,3 +7,4 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > version of Bluebird Messenger for a reason!
 > take that feds!!!
 < (close);CLOSE
+SIGNAL;intro_day0303

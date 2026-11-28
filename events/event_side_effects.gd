@@ -37,7 +37,13 @@ func _handle_event_trigger(args: String) -> void:
         __cm_random_options_roll()
     elif args == "cm_jinh_insider_trading":
         __cm_jinh_insider_trading()
-
+    elif args == "intro_day0302":
+        __cm_intro_day0302()
+    elif args == "intro_day0303":
+        __cm_intro_day0303()
+    elif args == "intro_day03_end":
+        __cm_intro_day03_end()
+        
 func __cm_random_coffee_yes() -> void:
     GameState.cash -= 100
     if GameState.cash < 0:
@@ -68,3 +74,17 @@ func __cm_jinh_insider_trading() -> void:
     GameState.cash_changed.emit()
     GameState.recalculate_net_worth()
     GameState.force_refresh()
+
+
+func __cm_intro_day0302() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day3_intro02.txt"
+    ).fire()
+
+func __cm_intro_day0303() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day3_intro03.txt"
+    ).fire()
+
+func __cm_intro_day03_end() -> void:
+    GameState.current_day.start_next_phase()

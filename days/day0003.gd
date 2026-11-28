@@ -1,6 +1,13 @@
 # week 0, day 3
 extends Day
 
+static var OnboardingShortEnabled = PriceChangeEvent.new(
+    {}, "You can now short stocks by selling more than you own. To undo the short, buy shares until your owned shares are 0."
+)
+
+# TODO add TopScale drop event
+# TODO add short feature
+# TODO unlock short feature at market open
 
 func _ready() -> void:
     day = Day.DayOfWeek.WEDNESDAY
@@ -18,6 +25,11 @@ func on_premarket_start() -> void:
     super()
     AudioEngine.play_bgm(AudioEngine.BGM.BGM1)
     GameState.game_window.browser.load_page("res://pages/StartPage.tscn")
+
+
+func on_premarket_end() -> void:
+    events_to_fire.append(OnboardingShortEnabled)
+    super()
 
 
 func on_marketopen_start() -> void:
