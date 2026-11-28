@@ -1,0 +1,8 @@
+FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
+> ok so
+> did you know you can sell shares that you don't have
+> it's called SHORTING
+< Oh! I've heard about SHORTING!
+> stock goes down, you make money!
+< stock goes up, you lose your job!
+< I'll keep that in mind...(close);CLOSE
