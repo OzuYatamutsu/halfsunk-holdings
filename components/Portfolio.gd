@@ -35,8 +35,14 @@ func buy(stock: String, quantity: int) -> void:
 
 
 func sell(stock: String, quantity: int) -> void:
-    assert(stock in _portfolio, "tried to sell a stock not in the portfolio!")
-    assert(_portfolio[stock] >= quantity)
+    if GameState.Features.SHORT not in GameState.features_enabled:
+        assert(stock in _portfolio, "tried to sell a stock not in the portfolio!")
+        assert(_portfolio[stock] >= quantity)
+
+    var sold_to_open = (
+        0 if quantity <= _portfolio[stock]
+        else abs(_portfolio[stock] - quantity)
+    )
 
     _portfolio[stock] -= quantity
 
@@ -58,9 +64,13 @@ func sell(stock: String, quantity: int) -> void:
         elif quantity_to_process >= 0:
             continue
 
-    if _portfolio[stock] <= 0:
+    if _portfolio[stock] == 0:
         _portfolio.erase(stock)
         _lots.erase(stock)
+    elif _portfolio[stock] < 0:
+        # Shorting a stock
+        print("shorting by " + str(sold_to_open) + " shares")
+        buy(stock, -sold_to_open)
 
 
 func clear() -> void:

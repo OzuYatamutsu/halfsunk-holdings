@@ -6,8 +6,12 @@ signal net_worth_changed
 signal end_of_week_calc_done
 signal chat_message_signal(args)
 
-const BUILD_DATE: String = "20261128"
-const VERSION_STRING: String = "0.8.6"
+enum Features {
+    SHORT
+}
+
+const BUILD_DATE: String = "20261129"
+const VERSION_STRING: String = "0.9.0"
 const SAVE_GAME_PATH_ROOT: String = "user://"
 const SAVE_GAME_PATH_FOLDER: String = "savegames"
 const SAVE_GAME_PATH: String = SAVE_GAME_PATH_ROOT + SAVE_GAME_PATH_FOLDER
@@ -39,6 +43,8 @@ var day_count: int = 1
 var week_count: int = 1
 var is_in_phase_transition: bool = false
 var is_onboarding: bool = false
+var features_enabled = []
+
 var _path_to_day_gd: String = ""
 var _tutorial_premarket_actions = 0
 
@@ -247,7 +253,8 @@ func serialize() -> String:
         "target": target,
         "current_day": current_day.serialize(),
         "day_count": day_count,
-        "stock_market": stock_market.serialize()
+        "stock_market": stock_market.serialize(),
+        "features_enabled": features_enabled
     })
 
 
@@ -264,6 +271,7 @@ func deserialize(json: String) -> void:
     current_day = Day.deserialize(_data_obj.current_day)
     day_count = _data_obj.day_count
     stock_market = StockMarket.deserialize(_data_obj.stock_market)
+    features_enabled = _data_obj.features_enabled
 
 
 func force_refresh() -> void:
