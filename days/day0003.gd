@@ -5,9 +5,10 @@ static var OnboardingShortEnabled = PriceChangeEvent.new(
     {}, "You can now short stocks by selling more than you own. To undo the short, buy shares until your owned shares are 0."
 )
 
-# TODO add TopScale drop event
-# TODO add short feature
-# TODO unlock short feature at market open
+static var TopScaleDropEvent = PriceChangeEvent.new(
+    {"LZRD": 0.65}, "Reports that TopScale [LZRD] failed negotiations with eastern suppliers, triggering a huge stock selloff!!"
+)
+
 
 func _ready() -> void:
     day = Day.DayOfWeek.WEDNESDAY
@@ -34,6 +35,7 @@ func on_premarket_end() -> void:
 
 func on_marketopen_start() -> void:
     super()
+    events_to_fire.append(TopScaleDropEvent)
 
 
 func on_aftermarket_start() -> void:
@@ -53,6 +55,9 @@ func _event_chat_message() -> void:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day3_intro01.txt"
         ).fire()
+        GameState.features_enabled.append(
+            GameState.Features.SHORT
+        )
     elif phase == Day.Phase.AFTERMARKET:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day3_outtro01.txt"
