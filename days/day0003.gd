@@ -58,7 +58,3 @@ func _event_chat_message() -> void:
         GameState.features_enabled.append(
             GameState.Features.SHORT
         )
-    elif phase == Day.Phase.AFTERMARKET:
-        ChatEventParser.load_chatevent_from_file(
-            "res://events/cm_day3_outtro01.txt"
-        ).fire()
