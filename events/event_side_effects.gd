@@ -43,7 +43,12 @@ func _handle_event_trigger(args: String) -> void:
         __cm_intro_day0303()
     elif args == "intro_day03_end":
         __cm_intro_day03_end()
-        
+    elif args == "intro_day04_01":
+        __cm_intro_day04_01()
+    elif args == "intro_day04_02":
+        __cm_intro_day04_02()
+
+
 func __cm_random_coffee_yes() -> void:
     GameState.cash -= 100
     if GameState.cash < 0:
@@ -90,4 +95,14 @@ func __cm_intro_day0303() -> void:
 
 
 func __cm_intro_day03_end() -> void:
+    GameState.current_day.start_next_phase()
+
+
+func __cm_intro_day04_01() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day4_intro02.txt"
+    ).fire()
+
+
+func __cm_intro_day04_02() -> void:
     GameState.current_day.start_next_phase()
