@@ -1,0 +1,9 @@
+FROM;ITS Auditor (?);Auditor at Internal Tax Service (?)
+> Hello.
+> There are some discrepancies in your latest filing, dated 20XX Q2.
+< Aw, crap...;CLOSE
+< Oh! I've heard about SHORTING!
+> stock goes down, you make money!
+< stock goes up, you lose your job!
+< I'll keep that in mind...(close);CLOSE
+SIGNAL;intro_day04_01

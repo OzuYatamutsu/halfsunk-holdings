@@ -1,0 +1,10 @@
+FROM;Advertisement;Bluebird, LLC [OFFICIAL]
+> ...is what could happen to YOU!
+> Without BLUEBIRD EXTRA!
+> Now with Selective Reporting!
+< 'Selective Reporting'?
+> Now, YOU choose what’s reported to ITS, and what’s not!
+> Only on BLUEBIRD EXTRA!
+> (add-on fee of $9,999,999,999/month.)
+< (close);CLOSE
+SIGNAL;intro_day04_02
