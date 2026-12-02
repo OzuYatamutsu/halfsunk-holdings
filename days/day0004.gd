@@ -41,5 +41,3 @@ func _event_chat_message() -> void:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day4_intro01.txt"
         ).fire()
-    elif phase == Day.Phase.AFTERMARKET:
-        pass  # TODO
