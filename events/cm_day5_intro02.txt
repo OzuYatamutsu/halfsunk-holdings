@@ -1,0 +1,8 @@
+FROM;Advisory;Local Weather Service
+> [Tropical storms approaching.]
+> [feat. wind gusts up to 100 kph]
+> [b2b storm surges up to 250 meters.]
+> [Recommend you to evacuate IMMEDIATELY]
+> [(you will lose your tax exempt status upon leaving the island)]
+< (close);CLOSE
+SIGNAL;intro_day05_03

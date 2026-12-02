@@ -1,0 +1,7 @@
+FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
+> whoa shoot!
+< Power surge?
+> yeah LMAO incorporating in an offshore tax haven has its cons i guess
+< But no capital gains tax, right?
+< (close);CLOSE
+SIGNAL;intro_day05_02
