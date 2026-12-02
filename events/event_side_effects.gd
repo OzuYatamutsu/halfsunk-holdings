@@ -47,6 +47,14 @@ func _handle_event_trigger(args: String) -> void:
         __cm_intro_day04_01()
     elif args == "intro_day04_02":
         __cm_intro_day04_02()
+    elif args == "intro_day05_01":
+        __cm_intro_day05_01()
+    elif args == "intro_day05_02":
+        __cm_intro_day05_02()
+    elif args == "intro_day05_03":
+        __cm_intro_day05_03()
+    elif args == "intro_day05_04":
+        __cm_intro_day05_04()
 
 
 func __cm_random_coffee_yes() -> void:
@@ -105,4 +113,25 @@ func __cm_intro_day04_01() -> void:
 
 
 func __cm_intro_day04_02() -> void:
+    GameState.current_day.start_next_phase()
+
+
+func __cm_intro_day05_01() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day5_intro02.txt"
+    ).fire()
+
+
+func __cm_intro_day05_02() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day5_intro03.txt"
+    ).fire()
+
+
+func __cm_intro_day05_03() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day5_intro04.txt"
+    ).fire()
+
+func __cm_intro_day05_04() -> void:
     GameState.current_day.start_next_phase()
