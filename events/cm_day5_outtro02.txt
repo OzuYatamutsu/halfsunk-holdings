@@ -1,0 +1,8 @@
+FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
+> well it was good while it lasted…
+> (i’ll be having my money now)
+< ummm about that,
+> what??? you didn’t make your goal??
+> you’re fired!!!!
+< (close);CLOSE
+SIGNAL;outtro_day05_fail
