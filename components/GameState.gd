@@ -10,8 +10,8 @@ enum Features {
     SHORT
 }
 
-const BUILD_DATE: String = "20261203"
-const VERSION_STRING: String = "0.9.3"
+const BUILD_DATE: String = "20261204"
+const VERSION_STRING: String = "0.9.4"
 const SAVE_GAME_PATH_ROOT: String = "user://"
 const SAVE_GAME_PATH_FOLDER: String = "savegames"
 const SAVE_GAME_PATH: String = SAVE_GAME_PATH_ROOT + SAVE_GAME_PATH_FOLDER
