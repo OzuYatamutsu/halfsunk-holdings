@@ -55,6 +55,10 @@ func _handle_event_trigger(args: String) -> void:
         __cm_intro_day05_03()
     elif args == "intro_day05_04":
         __cm_intro_day05_04()
+    elif args == "outtro_day05_pass":
+        __cm_outtro_day05_pass()
+    elif args == "outtro_day05_fail":
+        __cm_outtro_day05_fail()
 
 
 func __cm_random_coffee_yes() -> void:
@@ -133,5 +137,14 @@ func __cm_intro_day05_03() -> void:
         "res://events/cm_day5_intro04.txt"
     ).fire()
 
+
 func __cm_intro_day05_04() -> void:
     GameState.current_day.start_next_phase()
+
+
+func __cm_outtro_day05_pass() -> void:
+    pass  # TODO
+
+
+func __cm_outtro_day05_fail() -> void:
+    pass  # TODO
