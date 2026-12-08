@@ -38,9 +38,7 @@ func on_close_end() -> void:
 
 func _event_chat_message() -> void:
     if phase == Day.Phase.PREMARKET:
-        ChatEventParser.load_chatevent_from_file(
-            "res://events/cm_day5_intro01.txt"
-        ).fire()
+        pass  # TODO
     elif phase == Day.Phase.AFTERMARKET:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day5_outtro01.txt"
