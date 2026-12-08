@@ -116,6 +116,7 @@ func load_sfx() -> void:
     SFX_UPDATE = AudioStreamMP3.load_from_file("res://sfx/sfx_update.mp3")
     SFX_THUNDER = AudioStreamMP3.load_from_file("res://sfx/sfx_thunder_clap.mp3")
 
+
 func play_sfx(_sfx: AudioStreamMP3) -> void:
     _duck_bgm()
 
