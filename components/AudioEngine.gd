@@ -45,6 +45,7 @@ var SFX_MESSAGE_RECEIVED: AudioStreamMP3
 var SFX_MESSAGE_SENT: AudioStreamMP3
 var SFX_WATCH_BEEP: AudioStreamMP3
 var SFX_UPDATE: AudioStreamMP3
+var SFX_THUNDER: AudioStreamMP3
 
 var _bgm_duck_active: bool = false
 var _bgm_duck_previous_volume: float
@@ -113,7 +114,7 @@ func load_sfx() -> void:
     SFX_MESSAGE_SENT = AudioStreamMP3.load_from_file("res://sfx/sfx_message_sent2.mp3")
     SFX_WATCH_BEEP = AudioStreamMP3.load_from_file("res://sfx/sfx_watch_beep.mp3")
     SFX_UPDATE = AudioStreamMP3.load_from_file("res://sfx/sfx_update.mp3")
-    
+    SFX_THUNDER = AudioStreamMP3.load_from_file("res://sfx/sfx_thunder_clap.mp3")
 
 func play_sfx(_sfx: AudioStreamMP3) -> void:
     _duck_bgm()
