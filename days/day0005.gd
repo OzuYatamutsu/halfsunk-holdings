@@ -1,6 +1,10 @@
 # week 0, day 5
 extends Day
 
+const OPENING_THUNDER_ANIM: PackedScene = preload("res://components/Day05OpeningThunderAnim.tscn")
+const MIDDAY_THUNDER_ANIM: PackedScene = preload("res://components/Day05IntermittantThunderAnimation.tscn")
+const THUNDER_INTERRUPT_PCT = 0.3
+
 
 func _ready() -> void:
     day = Day.DayOfWeek.FRIDAY
@@ -36,9 +40,22 @@ func on_close_end() -> void:
     GameState.end_of_week()
 
 
+func on_action_taken() -> void:
+    super()
+    if randf() <= THUNDER_INTERRUPT_PCT:
+        # Play thunder interrupt
+        var _anim: PhaseTransitionAnim = MIDDAY_THUNDER_ANIM.instantiate()
+        add_child(_anim)
+        await _anim.animation_complete
+    
+
+
 func _event_chat_message() -> void:
     if phase == Day.Phase.PREMARKET:
-        pass  # TODO
+        # Play starting animation
+        var _anim: PhaseTransitionAnim = OPENING_THUNDER_ANIM.instantiate()
+        add_child(_anim)
+        await _anim.animation_complete
     elif phase == Day.Phase.AFTERMARKET:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day5_outtro01.txt"
