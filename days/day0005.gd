@@ -3,6 +3,7 @@ extends Day
 
 const OPENING_THUNDER_ANIM: PackedScene = preload("res://components/Day05OpeningThunderAnim.tscn")
 const MIDDAY_THUNDER_ANIM: PackedScene = preload("res://components/Day05IntermittantThunderAnimation.tscn")
+const CLOSING_THUNDER_ANIM: PackedScene = preload("res://components/Day05ClosingThunderAnim.tscn")
 const THUNDER_INTERRUPT_PCT = 0.3
 
 
@@ -47,7 +48,6 @@ func on_action_taken() -> void:
         var _anim: PhaseTransitionAnim = MIDDAY_THUNDER_ANIM.instantiate()
         add_child(_anim)
         await _anim.animation_complete
-    
 
 
 func _event_chat_message() -> void:
@@ -57,6 +57,7 @@ func _event_chat_message() -> void:
         add_child(_anim)
         await _anim.animation_complete
     elif phase == Day.Phase.AFTERMARKET:
-        ChatEventParser.load_chatevent_from_file(
-            "res://events/cm_day5_outtro01.txt"
-        ).fire()
+        # Play closing animation
+        var _anim: PhaseTransitionAnim = CLOSING_THUNDER_ANIM.instantiate()
+        add_child(_anim)
+        await _anim.animation_complete
