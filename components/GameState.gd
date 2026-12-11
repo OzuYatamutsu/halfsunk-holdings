@@ -7,7 +7,8 @@ signal end_of_week_calc_done
 signal chat_message_signal(args)
 
 enum Features {
-    SHORT
+    SHORT,
+    ENDLESS_MODE
 }
 
 const BUILD_DATE: String = "20261211"
