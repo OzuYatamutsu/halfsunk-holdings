@@ -143,8 +143,8 @@ func __cm_intro_day05_04() -> void:
 
 
 func __cm_outtro_day05_pass() -> void:
-    pass  # TODO
+    GameState.current_day.start_next_phase()
 
 
 func __cm_outtro_day05_fail() -> void:
-    pass  # TODO
+    GameState.current_day.start_next_phase()
