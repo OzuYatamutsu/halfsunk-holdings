@@ -1,3 +1,4 @@
+class_name EndOfWeekAnim
 extends PhaseTransitionAnim
 
 var is_losing_state: bool

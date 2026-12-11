@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://b76ts66ym85jr"]
+
+[ext_resource type="Script" uid="uid://clmo0wevug5p0" path="res://components/end_of_week_anim_story_mode.gd" id="1_m5mbs"]
+[ext_resource type="Script" uid="uid://c1587q6vs64xs" path="res://components/modal_window.gd" id="2_r66dx"]
+[ext_resource type="Theme" uid="uid://cock2i711obdq" path="res://components/TextNormal_theme.tres" id="3_mpaic"]
+[ext_resource type="Theme" uid="uid://b7parojases6d" path="res://components/TextWhite_theme.tres" id="4_unau7"]
+[ext_resource type="Theme" uid="uid://csa8elv675yta" path="res://components/TextStatus_theme.tres" id="5_mmo17"]
+
+[sub_resource type="Animation" id="Animation_ofy65"]
+resource_name = "on_load"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g255w"]
+_data = {
+&"on_load": SubResource("Animation_ofy65")
+}
+
+[node name="EndOfWeekAnimStoryMode" type="CanvasLayer" unique_id=456519578]
+script = ExtResource("1_m5mbs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1563084596]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_g255w")
+
+[node name="BgDimEffect" type="ColorRect" parent="." unique_id=1931625319]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0009594, 1.0072175)
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="ModalWindow" type="Window" parent="." unique_id=612267650]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "END OF WEEK"
+initial_position = 1
+size = Vector2i(700, 400)
+script = ExtResource("2_r66dx")
+
+[node name="InfoContainer" type="VBoxContainer" parent="ModalWindow" unique_id=354845648]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="_spacer" type="Control" parent="ModalWindow/InfoContainer" unique_id=2127118262]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="EndOfWeekLabel" type="Label" parent="ModalWindow/InfoContainer" unique_id=1324950896]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+theme_override_font_sizes/font_size = 40
+text = "END OF WEEK"
+horizontal_alignment = 1
+
+[node name="EndOfWeekDaysValue" type="Label" parent="ModalWindow/InfoContainer" unique_id=88684425]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+text = "Endless Mode unlocked!"
+horizontal_alignment = 1
+
+[node name="_spacer2" type="Control" parent="ModalWindow/InfoContainer" unique_id=1369187782]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ScoreSummaryGridContainer" type="GridContainer" parent="ModalWindow/InfoContainer" unique_id=288507048]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="InvestmentsLabel" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=166884603]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+text = "Investments"
+horizontal_alignment = 2
+
+[node name="InvestmentsValue" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=1567643481]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+text = "1,234.56"
+
+[node name="CashLabel" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=1027743141]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+text = "Cash"
+horizontal_alignment = 2
+
+[node name="CashValue" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=648957264]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+text = "123.45"
+
+[node name="NetWorthLabel" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=1008231441]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+text = "Net worth"
+horizontal_alignment = 2
+
+[node name="NetWorthValue" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=9641938]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+text = "1,358.01"
+
+[node name="TargetLabel" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=1207074018]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+text = "Target"
+horizontal_alignment = 2
+
+[node name="TargetValue" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=2120324744]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+theme_override_colors/font_color = Color(0.9411765, 0.22745098, 0, 1)
+text = "1,100.00"
+
+[node name="BonusLabel" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=989791687]
+layout_mode = 2
+theme = ExtResource("3_mpaic")
+text = "Bonus"
+horizontal_alignment = 2
+
+[node name="BonusValue" type="Label" parent="ModalWindow/InfoContainer/ScoreSummaryGridContainer" unique_id=881249272]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_unau7")
+theme_override_colors/font_color = Color(0.79607844, 0.79607844, 0, 1)
+text = "+258.01"
+
+[node name="_spacer3" type="Control" parent="ModalWindow/InfoContainer" unique_id=2142845054]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="ModalWindow/InfoContainer" unique_id=1866330482]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ContinueButton" type="Button" parent="ModalWindow/InfoContainer/ButtonContainer" unique_id=1808816583]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_mmo17")
+theme_override_font_sizes/font_size = 20
+text = "Main Menu "
+alignment = 0
+
+[connection signal="pressed" from="ModalWindow/InfoContainer/ButtonContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
