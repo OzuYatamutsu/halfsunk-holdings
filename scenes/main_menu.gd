@@ -34,3 +34,10 @@ func _on_settings_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
     AudioEngine.play_sfx(AudioEngine.SFX_CLICK)
     get_tree().quit()
+
+
+func _on_endless_mode_button_pressed() -> void:
+    if GameState.Features.ENDLESS_MODE not in GameState.features_enabled:
+        print("ignoring endless mode request, feature not active")
+        return
+    GameState.load_day("res://days/day_infinite.gd")
