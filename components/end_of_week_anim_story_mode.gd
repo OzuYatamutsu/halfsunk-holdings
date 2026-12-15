@@ -5,6 +5,7 @@ func _populate_data() -> void:
     end_of_week_days_value.text = "Endless Mode unlocked!"
     if GameState.Features.ENDLESS_MODE not in GameState.features_enabled:
         GameState.features_enabled.append(GameState.Features.ENDLESS_MODE)
+        GameState.persist_endless_mode_feature()
     GameState.save_game()
 
 
