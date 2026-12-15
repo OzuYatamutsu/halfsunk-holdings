@@ -58,6 +58,12 @@ var switch_page_data_bus: Variant
 
 func _init() -> void:
     _ensure_savegame_dir()
+    if has_persisted_endless_mode_feature():
+        print("restoring endless mode")
+        features_enabled = [
+            Features.SHORT,
+            Features.ENDLESS_MODE
+        ]
 
 
 func clear_state() -> void:
@@ -287,3 +293,16 @@ func force_refresh() -> void:
     
     await get_tree().create_timer(0.05).timeout
     game_window.browser.reload_page()
+
+
+func persist_endless_mode_feature() -> void:
+    var marker_filename = "%s/%s" % [SAVE_GAME_PATH_ROOT, "_endless"]
+    var endless_mode_marker = FileAccess.open(marker_filename, FileAccess.WRITE)
+    print("Persisting %s..." % [marker_filename])
+    endless_mode_marker.store_line("1")
+    print("Persisted.")
+
+
+func has_persisted_endless_mode_feature() -> bool:
+    var marker_filename = "%s/%s" % [SAVE_GAME_PATH_ROOT, "_endless"]
+    return FileAccess.file_exists(marker_filename)

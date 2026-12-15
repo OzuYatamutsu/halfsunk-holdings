@@ -3,10 +3,13 @@ extends Control
 const _build_info_label_format = "Version {version}      | Build {build}"
 
 @onready var BuildInfoLabel: Label = $VBoxContainer/HBoxContainer/LogoItems/BuildInfoLabel
+@onready var EndlessModeButton: Button = $VBoxContainer/HBoxContainer/MarginContainer/MenuItems/EndlessModeButton
 
 
 func _ready() -> void:
     populate_version()
+    if GameState.Features.ENDLESS_MODE not in GameState.features_enabled:
+        EndlessModeButton.visible = false
 
 
 func populate_version() -> void:
