@@ -111,6 +111,14 @@ theme_override_font_sizes/font_size = 20
 text = "Start new game"
 alignment = 0
 
+[node name="EndlessModeButton" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer/MenuItems" unique_id=667874154]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 20
+text = "Start ENDLESS MODE"
+alignment = 0
+
 [node name="LoadGameButton" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer/MenuItems" unique_id=769047547]
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -136,6 +144,7 @@ text = "Quit"
 alignment = 0
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/MenuItems/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/MenuItems/EndlessModeButton" to="." method="_on_endless_mode_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/MenuItems/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/MenuItems/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/MenuItems/QuitButton" to="." method="_on_quit_button_pressed"]
