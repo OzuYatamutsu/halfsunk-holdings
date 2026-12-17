@@ -10,7 +10,7 @@ const CHART_TICK_COLOR: Color = Color("#283442")
 const CHART_LINE_COLOR: Color = Color("#5c94c6")
 const MAX_DUMMY_MODE_POINTS: int = 7
 const DUMMY_MODE_RANDRANGE: Array = [0, 100]
-const DUMMY_MODE_DELAY_COUNT: int = 100
+const DUMMY_MODE_DELAY_COUNT: int = 75
 
 @onready var _Chart: Chart = $_Chart
 @onready var _placeholder_image: TextureRect = $_PLACEHOLDER_PREVIEW
