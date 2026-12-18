@@ -11,8 +11,8 @@ enum Features {
     ENDLESS_MODE
 }
 
-const BUILD_DATE: String = "20261217"
-const VERSION_STRING: String = "0.9.10"
+const BUILD_DATE: String = "20261218"
+const VERSION_STRING: String = "0.10.0"
 const SAVE_GAME_PATH_ROOT: String = "user://"
 const SAVE_GAME_PATH_FOLDER: String = "savegames"
 const SAVE_GAME_PATH: String = SAVE_GAME_PATH_ROOT + SAVE_GAME_PATH_FOLDER
@@ -33,6 +33,7 @@ var save_slot: int = 0
 var cash: float = 0.0
 var portfolio: Portfolio = Portfolio.new()
 var net_worth: float = 0.0
+var timestamp: int = 0
 # Collection of [timestamp, value] tuples
 var net_worth_history: Array = []
 var total_score: float = 0.0
@@ -146,12 +147,13 @@ func get_time() -> String:
         return "18:00"
 
 
-## e.g. day 1, action 5 = 5, day 2, action 2 = 18
+func increment_timestamp() -> void:
+    timestamp += 1
+    print("[GameState] Time is now: " + str(timestamp))
+
+
 func get_current_timestamp() -> int:
-    if (current_day):
-        return (day_count * Day.MARKETOPEN_ACTION_COUNT) + current_day.action_count
-    else:
-        return (day_count * Day.MARKETOPEN_ACTION_COUNT)
+    return timestamp
 
 
 ## "Monday, 12:00"
@@ -255,6 +257,7 @@ func serialize() -> String:
         "cash": cash,
         "portfolio": portfolio.serialize(),
         "net_worth": net_worth,
+        "timestamp": timestamp,
         "net_worth_history": net_worth_history,
         "total_score": total_score,
         "target": target,
@@ -272,6 +275,7 @@ func deserialize(json: String) -> void:
     cash = _data_obj.cash
     portfolio = Portfolio.deserialize(_data_obj.portfolio)
     net_worth = _data_obj.net_worth
+    timestamp = _data_obj.timestamp
     net_worth_history = _data_obj.net_worth_history
     total_score = _data_obj.total_score
     target = _data_obj.target
