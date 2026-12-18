@@ -46,7 +46,7 @@ func update_price(new_price: float) -> void:
         "[price change]: %s %.2f -> %.2f (delta: %.2f, pct: %.2f)"
         % [ticker_symbol, current_value, new_price, _last_delta, _change_pct]
     )
-    
+
     # Update last values graph
     if !GameState.is_onboarding:
         assert(
@@ -58,7 +58,7 @@ func update_price(new_price: float) -> void:
     last_values.append([
         last_update_timestamp, current_value
     ])
-    
+
     if last_values.size() > MAX_HISTORY_LENGTH:
         last_values.pop_front()
 

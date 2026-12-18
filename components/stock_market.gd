@@ -43,6 +43,7 @@ func _init() -> void:
             _MARKET_DATA[_ticker][3]
         )
 
+
 func clear_and_reset() -> void:
     for stock: Stock in _market.values():
         stock.last_update_timestamp = 0
@@ -66,10 +67,14 @@ func clear_and_reset() -> void:
 func get_stock(ticker: String) -> Stock:
     return _market.get(ticker, null)
 
+
 ## Insert or update
 func update_stock(stock: Stock) -> void:
+    if stock.last_update_timestamp >= GameState.get_current_timestamp():
+        GameState.increment_timestamp()
     _market.erase(stock.ticker_symbol)
     _market[stock.ticker_symbol] = stock
+
 
 ## Periodically shift values of all stocks in the market.
 func market_random_shift() -> void:
