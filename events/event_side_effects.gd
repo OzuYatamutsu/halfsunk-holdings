@@ -59,7 +59,7 @@ func _handle_event_trigger(args: String) -> void:
         __cm_outtro_day05_pass()
     elif args == "outtro_day05_fail":
         __cm_outtro_day05_fail()
-    elif args = "cm_story_advance":
+    elif args == "cm_story_advance":
         __cm_story_advance()
 
 
