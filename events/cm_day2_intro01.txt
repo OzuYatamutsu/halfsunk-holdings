@@ -1,5 +1,5 @@
 FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
-> bjkls;/gl;
+> bjkls&/glK
 < ??
 > AGH!!
 > I spilled HOT COFFEE all over my desk!!!
@@ -7,3 +7,4 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > Someone's gonna pay for this!
 > Now get back to trading!
 < (close);CLOSE
+SIGNAL;cm_story_advance
