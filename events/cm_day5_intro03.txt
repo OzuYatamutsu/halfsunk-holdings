@@ -4,4 +4,4 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > if your computer gets water damaged it's k
 > tax writeoff >:3
 < What about my safety?? (close);CLOSE
-SIGNAL;intro_day05_04
+SIGNAL;cm_story_advance

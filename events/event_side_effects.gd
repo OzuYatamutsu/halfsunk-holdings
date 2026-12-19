@@ -41,20 +41,14 @@ func _handle_event_trigger(args: String) -> void:
         __cm_intro_day0302()
     elif args == "intro_day0303":
         __cm_intro_day0303()
-    elif args == "intro_day03_end":
-        __cm_intro_day03_end()
     elif args == "intro_day04_01":
         __cm_intro_day04_01()
-    elif args == "intro_day04_02":
-        __cm_intro_day04_02()
     elif args == "intro_day05_01":
         __cm_intro_day05_01()
     elif args == "intro_day05_02":
         __cm_intro_day05_02()
     elif args == "intro_day05_03":
         __cm_intro_day05_03()
-    elif args == "intro_day05_04":
-        __cm_intro_day05_04()
     elif args == "outtro_day05_pass":
         __cm_outtro_day05_pass()
     elif args == "outtro_day05_fail":
@@ -108,18 +102,10 @@ func __cm_intro_day0303() -> void:
     ).fire()
 
 
-func __cm_intro_day03_end() -> void:
-    GameState.current_day.start_next_phase()
-
-
 func __cm_intro_day04_01() -> void:
     ChatEventParser.load_chatevent_from_file(
         "res://events/cm_day4_intro02.txt"
     ).fire()
-
-
-func __cm_intro_day04_02() -> void:
-    GameState.current_day.start_next_phase()
 
 
 func __cm_intro_day05_01() -> void:
@@ -138,10 +124,6 @@ func __cm_intro_day05_03() -> void:
     ChatEventParser.load_chatevent_from_file(
         "res://events/cm_day5_intro04.txt"
     ).fire()
-
-
-func __cm_intro_day05_04() -> void:
-    GameState.current_day.start_next_phase()
 
 
 func __cm_outtro_day05_pass() -> void:
