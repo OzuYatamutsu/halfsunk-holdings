@@ -12,7 +12,7 @@ enum Features {
 }
 
 const BUILD_DATE: String = "20261219"
-const VERSION_STRING: String = "0.10.1"
+const VERSION_STRING: String = "0.10.2"
 const SAVE_GAME_PATH_ROOT: String = "user://"
 const SAVE_GAME_PATH_FOLDER: String = "savegames"
 const SAVE_GAME_PATH: String = SAVE_GAME_PATH_ROOT + SAVE_GAME_PATH_FOLDER
