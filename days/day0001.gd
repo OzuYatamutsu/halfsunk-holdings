@@ -25,7 +25,8 @@ func _ready() -> void:
 
     day = Day.DayOfWeek.MONDAY
     events = {
-        Day.Phase.PREMARKET: _event_onboarding
+        Day.Phase.PREMARKET: _event_onboarding,
+        Day.Phase.AFTERMARKET: _aftermarket_cm
     }
 
     # Treats some behaviour differently
@@ -138,3 +139,8 @@ func _on_chat_message_signal(args) -> void:
         _delay_event_onboarding03()
     elif args == "2":
         _event_onboarding_post()
+
+func _aftermarket_cm() -> void:
+    ChatEventParser.load_chatevent_from_file(
+        "res://events/cm_day1_outtro01.txt"
+    ).fire()

@@ -59,6 +59,8 @@ func _handle_event_trigger(args: String) -> void:
         __cm_outtro_day05_pass()
     elif args == "outtro_day05_fail":
         __cm_outtro_day05_fail()
+    elif args = "cm_story_advance":
+        __cm_story_advance()
 
 
 func __cm_random_coffee_yes() -> void:
@@ -147,4 +149,8 @@ func __cm_outtro_day05_pass() -> void:
 
 
 func __cm_outtro_day05_fail() -> void:
+    GameState.current_day.start_next_phase()
+
+
+func __cm_story_advance() -> void:
     GameState.current_day.start_next_phase()
