@@ -90,7 +90,9 @@ func __cm_jinh_insider_trading() -> void:
 
 
 func __cm_intro_day0302() -> void:
-    GameState.game_window.browser.load_page("res://pages/StartPage.tscn")
+    GameState.switch_page_data_bus = "LZRD"
+    GameState.game_window.browser.load_page("res://pages/StockScreener.tscn")
+    await get_tree().create_timer(3).timeout
     ChatEventParser.load_chatevent_from_file(
         "res://events/cm_day3_intro02.txt"
     ).fire()
