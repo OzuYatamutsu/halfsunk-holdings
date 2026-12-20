@@ -4,6 +4,6 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > it's called SHORTING
 < Oh! I've heard about SHORTING!
 > stock goes down, you make money!
-< stock goes up, you lose your job!
-< I'll keep that in mind...(close);CLOSE
+> stock goes up, you lose your job!
+< I'll keep that in mind... (close);CLOSE
 SIGNAL;cm_story_advance
