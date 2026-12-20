@@ -5,6 +5,6 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 > kidding!! right you are!
 > heehee! ^_^
 > Haha...ha...
-< Anyways. Take a look at TopScale [LZRD].
+> Anyways. Take a look at TopScale [LZRD].
 < (close);CLOSE
 SIGNAL;intro_day0302
