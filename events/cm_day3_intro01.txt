@@ -4,7 +4,7 @@ FROM;Jinhai Qian;President of Jinhai Holdings [JINH]
 < Don't I have until Friday?
 > kidding!! right you are!
 > heehee! ^_^
-> Haha...ha...
+< Haha...ha...
 > Anyways. Take a look at TopScale [LZRD].
 < (close);CLOSE
 SIGNAL;intro_day0302
