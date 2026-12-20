@@ -44,10 +44,7 @@ func on_aftermarket_start() -> void:
 
 func on_close_end() -> void:
     super()
-    
     GameState.load_day("res://days/day0004.gd")
-    # GameState.load_day("res://days/day_infinite.gd")
-    # GameState.end_of_week()
 
 
 func _event_chat_message() -> void:
