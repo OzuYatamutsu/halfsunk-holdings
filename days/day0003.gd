@@ -52,6 +52,8 @@ func _event_chat_message() -> void:
         ChatEventParser.load_chatevent_from_file(
             "res://events/cm_day3_intro01.txt"
         ).fire()
+
+        print("day3: enabling short feature")
         GameState.features_enabled.append(
             GameState.Features.SHORT
         )

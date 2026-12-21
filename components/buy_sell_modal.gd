@@ -121,7 +121,11 @@ func _validate_transaction() -> bool:
 
     if action == Mode.BUY and GameState.cash < (quantity * value):
         return false
-    if action == Mode.SELL and shares_owned < quantity:
+    if (
+        action == Mode.SELL 
+        and GameState.Features.SHORT not in GameState.features_enabled 
+        and shares_owned < quantity
+    ):
         return false
     if quantity <= 0:
         return false
