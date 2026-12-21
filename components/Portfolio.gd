@@ -44,10 +44,9 @@ func sell(stock: String, quantity: int) -> void:
         else abs(_portfolio.get(stock, 0) - quantity)
     )
 
-    if stock in _portfolio:
-        _portfolio[stock] = (
-            _portfolio.get(stock, 0) - quantity
-        )
+    _portfolio[stock] = (
+        _portfolio.get(stock, 0) - quantity
+    )
 
     # update lots via FIFO
     var quantity_to_process = quantity
@@ -67,13 +66,18 @@ func sell(stock: String, quantity: int) -> void:
         elif quantity_to_process >= 0:
             continue
 
-    if _portfolio.get(stock, 0) == 0:
-        _portfolio.erase(stock)
-        _lots.erase(stock)
-    elif _portfolio.get(stock, 0) < 0:
-        # Shorting a stock
+    if _portfolio.get(stock, 0) < 0:
+        # Shorting a stock.
+        # Lots/portfolio counters will be properly updated
+        # in buy method
+        _portfolio[stock] = 0
+        if stock not in _lots:
+            _lots[stock] = []
         print("shorting by " + str(sold_to_open) + " shares")
         buy(stock, -sold_to_open)
+    elif _portfolio.get(stock, 0) == 0:
+        _portfolio.erase(stock)
+        _lots.erase(stock)
 
 
 func clear() -> void:
