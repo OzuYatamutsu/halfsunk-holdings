@@ -37,21 +37,24 @@ func buy(stock: String, quantity: int) -> void:
 func sell(stock: String, quantity: int) -> void:
     if GameState.Features.SHORT not in GameState.features_enabled:
         assert(stock in _portfolio, "tried to sell a stock not in the portfolio!")
-        assert(_portfolio[stock] >= quantity)
+        assert(_portfolio.get(stock, 0) >= quantity)
 
     var sold_to_open = (
-        0 if quantity <= _portfolio[stock]
-        else abs(_portfolio[stock] - quantity)
+        0 if quantity <= _portfolio.get(stock, 0)
+        else abs(_portfolio.get(stock, 0) - quantity)
     )
 
-    _portfolio[stock] -= quantity
+    if stock in _portfolio:
+        _portfolio[stock] = (
+            _portfolio.get(stock, 0) - quantity
+        )
 
     # update lots via FIFO
     var quantity_to_process = quantity
-    while quantity_to_process > 0:
+    while quantity_to_process > 0 and stock in _lots:
         var _current_lot = _lots[stock].pop_front()
         quantity_to_process -= _current_lot[0]
-        
+
         if quantity_to_process < 0:
             _current_lot[1] = (
                 (_current_lot[1] / _current_lot[0])
@@ -64,10 +67,10 @@ func sell(stock: String, quantity: int) -> void:
         elif quantity_to_process >= 0:
             continue
 
-    if _portfolio[stock] == 0:
+    if _portfolio.get(stock, 0) == 0:
         _portfolio.erase(stock)
         _lots.erase(stock)
-    elif _portfolio[stock] < 0:
+    elif _portfolio.get(stock, 0) < 0:
         # Shorting a stock
         print("shorting by " + str(sold_to_open) + " shares")
         buy(stock, -sold_to_open)
