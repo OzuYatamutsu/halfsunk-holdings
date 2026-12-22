@@ -25,13 +25,8 @@ func buy(stock: String, quantity: int) -> void:
         print("shorting by " + str(-1 * quantity) + " shares")
     if stock not in _portfolio:
         _portfolio[stock] = 0
-        _lots[stock] = []
     _portfolio[stock] += quantity
-    _lots[stock].append([
-        quantity,
-        GameState.stock_market.get_stock(stock).current_value * quantity
-    ])
-    
+    _update_lots(stock, quantity)
     if stock == "JINH" and randf() <= INSIDER_TRADING_CHANCE_PERCENT:
         ChatEventParser.load_chatevent_from_file(JINH_INSIDER_TRADING_EVENT).fire()
 
@@ -41,43 +36,70 @@ func sell(stock: String, quantity: int) -> void:
         assert(stock in _portfolio, "tried to sell a stock not in the portfolio!")
         assert(_portfolio.get(stock, 0) >= quantity)
 
-    var sold_to_open = (
-        0 if quantity <= _portfolio.get(stock, 0)
-        else abs(_portfolio.get(stock, 0) - quantity)
-    )
-
     _portfolio[stock] = (
         _portfolio.get(stock, 0) - quantity
     )
 
-    # update lots via FIFO
-    var quantity_to_process = quantity
-    while quantity_to_process > 0 and stock in _lots:
-        var _current_lot = _lots[stock].pop_front()
-        quantity_to_process -= _current_lot[0]
+    _update_lots(stock, -quantity)
 
-        if quantity_to_process < 0:
-            _current_lot[1] = (
-                (_current_lot[1] / _current_lot[0])
-                * abs(quantity_to_process)
-            )
-            _current_lot[0] = abs(quantity_to_process)
-            _lots[stock].push_front(_current_lot)
-            quantity_to_process = 0
-            break
-        elif quantity_to_process >= 0:
-            continue
-
-    if _portfolio.get(stock, 0) < 0:
-        # Shorting a stock.
-        # Lots/portfolio counters will be properly updated
-        # in buy method
-        _portfolio[stock] = 0
-        if stock not in _lots:
-            _lots[stock] = []
-        buy(stock, -sold_to_open)
-    elif _portfolio.get(stock, 0) == 0:
+    if _portfolio[stock] == 0:
         _portfolio.erase(stock)
+
+
+## Updates lots via the FIFO method; due to shorting,
+## applies to both buying and selling
+func _update_lots(stock: String, quantity_delta: int) -> void:
+    if quantity_delta == 0:
+        return
+    if stock not in _lots:
+        _lots[stock] = []
+
+    var lots: Array = _lots[stock]
+    var quantity_to_process: int = quantity_delta
+    var transaction_price: float = (
+        GameState.stock_market.get_stock(stock).current_value
+    )
+
+    # Close existing positions before opening new ones
+    while quantity_to_process != 0 and not lots.is_empty():
+        var current_lot: Array = lots[0]
+        var lot_quantity: int = current_lot[0]
+
+        # same direction = no more positions to close
+        if sign(lot_quantity) == sign(quantity_to_process):
+            break
+
+        # Determine how many shares to close
+        var quantity_to_close: int = min(
+            abs(lot_quantity),
+            abs(quantity_to_process)
+        )
+
+        # Preserve the original cost basis per share
+        var basis_per_share: float = (
+            current_lot[1] / lot_quantity
+        )
+
+        # Remove the closed shares from the lot
+        current_lot[0] -= sign(lot_quantity) * quantity_to_close
+        current_lot[1] -= (
+            basis_per_share
+            * sign(lot_quantity)
+            * quantity_to_close
+        )
+        quantity_to_process -= (
+            sign(quantity_to_process) * quantity_to_close
+        )
+        if current_lot[0] == 0:
+            lots.pop_front()
+
+    # Any remaining quantity opens a new position
+    if quantity_to_process != 0:
+        lots.append([
+            quantity_to_process,
+            transaction_price * quantity_to_process
+        ])
+    if lots.is_empty():
         _lots.erase(stock)
 
 
