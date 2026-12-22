@@ -174,5 +174,5 @@ func _handle_debug_endday(_args: Array[String]) -> void:
 func _handle_debug_loadday(args: Array[String]) -> void:
     var day = args[0]
     print("debug command: force skipping to day " + str(day) + " immediately!!")
-    GameState.is_onboading = false
+    GameState.is_onboarding = false
     GameState.load_day("res://days/day000" + day + ".gd")
