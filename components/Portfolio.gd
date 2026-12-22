@@ -21,6 +21,8 @@ var _lots: Dictionary = {}
 
 
 func buy(stock: String, quantity: int) -> void:
+    if quantity < 0:
+        print("shorting by " + str(-1 * quantity) + " shares")
     if stock not in _portfolio:
         _portfolio[stock] = 0
         _lots[stock] = []
@@ -73,7 +75,6 @@ func sell(stock: String, quantity: int) -> void:
         _portfolio[stock] = 0
         if stock not in _lots:
             _lots[stock] = []
-        print("shorting by " + str(sold_to_open) + " shares")
         buy(stock, -sold_to_open)
     elif _portfolio.get(stock, 0) == 0:
         _portfolio.erase(stock)
