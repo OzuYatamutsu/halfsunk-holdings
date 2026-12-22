@@ -49,6 +49,10 @@ func update_price(new_price: float) -> void:
 
     # Update last values graph
     if !GameState.is_onboarding:
+        # hack
+        if last_values[-1][0] == last_update_timestamp:
+            last_update_timestamp += 1
+
         assert(
             last_values[-1][0] < last_update_timestamp,
             "Tried to commit a last_values in the past! "
