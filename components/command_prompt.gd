@@ -10,7 +10,8 @@ var COMMAND_LIST: Dictionary[String, Callable] = {
     "INFO": _handle_info,
     "BUY": _handle_buy,
     "SELL": _handle_sell,
-    "_DEBUG_ENDDAY": _handle_debug_endday
+    "_DEBUG_ENDDAY": _handle_debug_endday,
+    "_DEBUG_LOADDAY": _handle_debug_loadday
 }
 
 @export var IsEnabled: bool = true
@@ -167,3 +168,11 @@ func _handle_debug_endday(_args: Array[String]) -> void:
     print("debug command: force skipping to next phase immediately!!")
     GameState.is_onboarding = false
     GameState.current_day.start_next_phase()
+
+
+## debug command: this command immediately skips to the given day.
+func _handle_debug_loadday(args: Array[String]) -> void:
+    var day = args[0]
+    print("debug command: force skipping to day " + str(day) + " immediately!!")
+    GameState.is_onboading = false
+    GameState.load_day("res://days/day000" + day + ".gd")

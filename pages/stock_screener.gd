@@ -92,6 +92,8 @@ func _populate_data() -> void:
         + ("%.2f" % GameState.portfolio.total_delta_percent(stock.ticker_symbol))
         + "%)"
     )
+    # Correct for shorting
+    GainLossValueLabel.text = GainLossValueLabel.text.replace("+-", "+")
 
     if !_has_been_drawn:
         PriceChart.draw()
