@@ -7,4 +7,4 @@ FROM;Advertisement;Bluebird, LLC [OFFICIAL]
 > Only on BLUEBIRD EXTRA!
 > (add-on fee of $9,999,999,999/month.)
 < (close);CLOSE
-SIGNAL;intro_day04_02
+SIGNAL;cm_story_advance
