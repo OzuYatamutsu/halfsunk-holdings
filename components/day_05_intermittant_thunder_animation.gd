@@ -8,8 +8,9 @@ func _ready() -> void:
     GameState.is_in_phase_transition = true
     animation_player.play("on_load")
     AudioEngine.pause_bgm()
-    AudioEngine.play_sfx(AudioEngine.SFX_THUNDER)
     GameState.game_window.marquee.make_invisible()
+    await get_tree().create_timer(1.0).timeout
+    AudioEngine.play_sfx(AudioEngine.SFX_THUNDER)
 
 
 func transition():
