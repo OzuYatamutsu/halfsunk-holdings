@@ -11,8 +11,8 @@ enum Features {
     ENDLESS_MODE
 }
 
-const BUILD_DATE: String = "20261223"
-const VERSION_STRING: String = "0.10.6"
+const BUILD_DATE: String = "20261230"
+const VERSION_STRING: String = "0.10.7"
 const SAVE_GAME_PATH_ROOT: String = "user://"
 const SAVE_GAME_PATH_FOLDER: String = "savegames"
 const SAVE_GAME_PATH: String = SAVE_GAME_PATH_ROOT + SAVE_GAME_PATH_FOLDER
