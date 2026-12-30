@@ -53,6 +53,16 @@ func stop() -> void:
     _is_active = false
 
 
+func make_invisible() -> void:
+    visible = false
+    $CanvasLayer.visible = false
+
+
+func make_visible() -> void:
+    visible = true
+    $CanvasLayer.visible = true
+
+
 ## Flush the marquee queue and replace it with fresh data
 ## from live stock market prices.
 func refresh_stock_market_data() -> void:
