@@ -44,10 +44,13 @@ func on_close_end() -> void:
 func on_action_taken() -> void:
     super()
     if randf() <= THUNDER_INTERRUPT_PCT:
+        print("firing midday thunder event")
         # Play thunder interrupt
         var _anim: PhaseTransitionAnim = MIDDAY_THUNDER_ANIM.instantiate()
         add_child(_anim)
         await _anim.animation_complete
+    else:
+        print("not firing midday thunder event")
 
 
 func _event_chat_message() -> void:
