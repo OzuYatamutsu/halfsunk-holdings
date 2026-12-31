@@ -33,12 +33,16 @@ func on_aftermarket_start() -> void:
     super()
 
 
+func on_close_start() -> void:
+    # Skip animation
+    if Phase.CLOSE in events:
+        events[Phase.CLOSE].call()
+    # Immediately transition to ending close
+    call_deferred("start_next_phase")
+
+
 func on_close_end() -> void:
     super()
-    
-    # GameState.load_day("res://days/day0005.gd")
-    # GameState.load_day("res://days/day_infinite.gd")
-    GameState.end_of_week()
 
 
 func on_action_taken() -> void:
