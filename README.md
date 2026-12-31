@@ -30,6 +30,13 @@ Other assets:
 
 ## Versions
 
+### 0.10.8 (2026-12-31)
+
+- Implement full story mode (5 days)
+- Add shorting feature
+- Implement all animations
+- Mass bugfixes
+
 ### 0.5.10 (2026-09-09)
 
 - Added tutorial
