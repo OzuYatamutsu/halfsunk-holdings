@@ -139,6 +139,14 @@ func play_bgm(_bgm: BGM) -> void:
     bgm.play()
 
 
+func force_bgm1_outtro():
+    print("[bgm] forcing bgm1 outtro!!")
+    _bgm_pointer = -1
+    _current_bgm = BGM.NONE
+    bgm.stream = BGM_COMPONENTS_MAP[BGM.BGM1][BGM_COMPONENTS.OUTTRO]
+    bgm.play()
+
+
 func end_bgm() -> void:
     if not _current_bgm or _current_bgm == BGM.NONE:
         return
